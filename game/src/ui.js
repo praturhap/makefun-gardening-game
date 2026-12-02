@@ -121,6 +121,10 @@ export function refresh() {
   TOOLS.forEach(t => toolBtns[t.id].classList.toggle('on', s.tool === t.id));
   const ready = s.plots.filter(p => stageOf(p) === 3).length, bd = $('readyBadge');
   bd.textContent = ready; bd.hidden = ready === 0;
+  toolBtns.harvest.title = ready + (ready === 1 ? ' crop' : ' crops') + ' ready to harvest';
+  document.querySelector('#right h2').firstChild.textContent = ready ? 'Harvest basket · ' + ready + ' ready ' : 'Harvest basket ';
+  document.querySelector('#left h2').firstChild.textContent = 'Seed pouch · ' + CROPS.reduce((n, c) => n + s.seeds[c.id], 0) + ' ';
+  document.querySelectorAll('.panel h2').forEach(h => { h.style.fontSize = '12px'; h.style.letterSpacing = '.6px'; h.title = h.querySelector('small').textContent; h.querySelector('small').hidden = true; });
   document.querySelectorAll('#calendar .season').forEach((g, i) => { g.classList.toggle('cur', i === si); g.querySelector('small').textContent = i === si ? 'Day ' + seasonDay(s.day) : ''; });
   for (let d = 1; d <= YEAR_DAYS; d++) {
     const cell = cal[d], wx = s.weather[d - 1];
