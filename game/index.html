@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunpatch Hollow</title>
+<style>
+:root{--cream:#fbf3df;--paper:#fff8e6;--line:#e3d3a6;--leaf:#2f5d34;--leaf2:#234a2a;--terra:#c8623f;--terra2:#a94c2d;--sun:#f2b632;--soil:#6b4528;--ink:#3a2a18;--mute:#8a7752;--season:#f2b632;
+ --font:ui-rounded,"SF Pro Rounded","Nunito","Trebuchet MS",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--cream);color:var(--ink);font-family:var(--font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:disabled{cursor:default}
+#app{height:100vh;display:grid;grid-template-columns:238px 1fr 238px;grid-template-rows:64px minmax(0,1fr) 118px;gap:10px;padding:10px;
+ background:radial-gradient(1200px 500px at 50% -10%,#fffbe9,transparent),var(--cream)}
+.panel,#top,#bottom>*{background:var(--paper);border:2px solid var(--line);border-radius:16px;box-shadow:0 1px 0 #fff inset,0 4px 14px rgba(107,69,40,.10)}
+/* header */
+#top{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 12px;background:linear-gradient(180deg,#386b3c,var(--leaf2));border-color:#1b3a20;color:#fff3d2}
+#brand{display:flex;align-items:center;gap:10px;min-width:210px}
+#brand i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3a0,#f2b632 60%,#d9921a);box-shadow:0 0 0 4px rgba(242,182,50,.25),0 0 18px rgba(242,182,50,.6)}
+#brand b{font-size:19px;letter-spacing:.2px;line-height:1}#brand small{display:block;font-size:11px;opacity:.7;margin-top:3px}
+.chip{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;background:rgba(255,248,230,.12);border:1px solid rgba(255,248,230,.2)}
+.chip b{font-size:24px;line-height:1}.chip small{display:block;font-size:11px;opacity:.75;line-height:1.1}.chip .l{line-height:1.15}.chip .l b{font-size:17px;display:block}
+.coin{display:inline-block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1a6,#f2b632 60%,#c98a12);box-shadow:inset 0 0 0 2px rgba(150,95,5,.45);vertical-align:-3px;margin-right:3px}
+.chip .coin{width:24px;height:24px;margin:0}
+#coinChip.pop{animation:pop .35s var(--ease)}@keyframes pop{40%{transform:scale(1.1)}}
+#goal{flex:1;min-width:150px}#goal .top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;opacity:.95}
+.bar{height:14px;border-radius:7px;background:rgba(0,0,0,.28);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+#goalFill{height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,#f2b632,#ffe07a);transition:width .5s var(--ease)}
+#goal.done #goalFill{background:linear-gradient(90deg,#9be36a,#e8ff9a)}#goal.done .top span:first-child{color:#e8ff9a}
+.hbtn{height:36px;padding:0 12px;border-radius:10px;background:rgba(255,248,230,.14);border:1px solid rgba(255,248,230,.25);font-size:13px;font-weight:700;color:#fff3d2;transition:transform .16s var(--ease),background .16s}
+.hbtn:hover{background:rgba(255,248,230,.24)}.hbtn:active{transform:scale(.96)}
+#endDay{height:46px;padding:0 20px;border-radius:13px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(180deg,#dd7a53,var(--terra2));box-shadow:0 3px 0 #7d351b,0 6px 14px rgba(0,0,0,.25);transition:transform .16s var(--ease),box-shadow .16s}
+#endDay:hover:not(:disabled){transform:translateY(-1px)}#endDay:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #7d351b}#endDay:disabled{opacity:.55}
+/* side panels */
+.panel{display:flex;flex-direction:column;padding:10px 8px;min-height:0;overflow:hidden}
+.panel h2{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--leaf);padding:0 6px 6px;display:flex;justify-content:space-between;align-items:baseline}
+.panel h2 small{font-size:10px;color:var(--mute);letter-spacing:.3px;text-transform:none}
+.list{display:flex;flex-direction:column;gap:3px}
+.row{display:flex;align-items:center;gap:8px;height:48px;padding:0 6px 0 4px;border-radius:12px;border:2px solid transparent;transition:background .15s,border-color .15s,transform .16s var(--ease)}
+.row .ic{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:10px;background:linear-gradient(180deg,#f6ecd0,#eadfbd);overflow:hidden}
+.row .nm{flex:1;min-width:0;line-height:1.15}.row .nm b{font-size:14px;display:block}.row .nm small{font-size:10.5px;color:var(--mute);white-space:nowrap}
+.row .cnt{font-size:22px;font-weight:800;min-width:26px;text-align:right}
+.row.empty .cnt{opacity:.35}
+.seed{cursor:pointer}.seed:hover{background:#fdf0cc}.seed:active{transform:scale(.985)}
+.seed.sel{background:#fff0bd;border-color:var(--sun);box-shadow:0 0 0 3px rgba(242,182,50,.25)}
+.buy{height:28px;padding:0 8px;border-radius:9px;background:var(--leaf);color:#fff3d2;font-size:12px;font-weight:800;transition:transform .16s var(--ease),opacity .15s}
+.buy .coin{width:12px;height:12px;margin-right:3px;vertical-align:-1px}.buy:hover:not(:disabled){background:#3b7342}.buy:active:not(:disabled){transform:scale(.93)}.buy:disabled{opacity:.35}
+#compostRow{margin-top:6px;border-top:2px dashed var(--line);padding-top:8px;height:58px;border-radius:0}
+.harv{cursor:pointer}.harv:hover{background:#fdf0cc}
+.sellbar{margin-top:auto;padding:8px 4px 0;display:flex;flex-direction:column;gap:7px}
+#sellAll{height:42px;border-radius:12px;background:linear-gradient(180deg,#f7c64e,#e4a11d);color:#4a3000;font-size:15px;font-weight:800;box-shadow:0 3px 0 #a8730d;transition:transform .16s var(--ease)}
+#sellAll:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #a8730d}#sellAll:disabled{opacity:.5}
+#sellAll .coin{width:14px;height:14px;margin-left:3px}
+.sellbar label{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;cursor:pointer}
+/* stage */
+#stage{position:relative;border-radius:18px;overflow:hidden;border:3px solid #4d2f18;box-shadow:0 6px 20px rgba(60,35,10,.25);min-height:0}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:none;touch-action:none}
+#toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,12px);opacity:0;padding:9px 18px;border-radius:20px;background:rgba(31,63,38,.94);color:#fff3d2;font-weight:700;font-size:14px;pointer-events:none;transition:opacity .2s,transform .25s var(--ease);white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.bad{background:rgba(160,60,35,.95)}
+/* bottom */
+#bottom{grid-column:1/-1;display:flex;gap:10px;background:none;border:0;box-shadow:none}
+#bottom>*{height:100%}
+#tools{display:flex;gap:6px;padding:8px;flex:none}
+.tool{position:relative;width:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;border:2px solid transparent;transition:transform .16s var(--ease),background .15s}
+.tool b{font-size:12px}.tool kbd{position:absolute;top:3px;left:6px;font:700 11px var(--font);color:var(--mute)}
+.tool:hover{background:#fdf0cc}.tool:active{transform:scale(.95)}
+.tool.on{background:#fff0bd;border-color:var(--terra);box-shadow:0 0 0 3px rgba(200,98,63,.18);transform:translateY(-2px)}
+.tool.on kbd{color:var(--terra)}
+#calendar{flex:1;display:flex;gap:10px;padding:8px 10px;min-width:0}
+.season{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0;border-radius:10px;padding:0 2px;opacity:.75}.season.cur{opacity:1}
+.sname{height:22px;border-radius:8px;background:var(--band);color:#fff;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;padding:0 8px;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.sname small{font-size:11px;text-transform:none;letter-spacing:0}
+.days{flex:1;display:flex;gap:3px}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:3px 0 2px;border-radius:8px;background:#f3e8c8;border:2px solid transparent;min-width:0}
+.day small{font-size:11px;font-weight:800;color:var(--mute)}.day.past{opacity:.45;background:#e4dcc4}
+.day.today{background:#fff0bd;border-color:var(--terra);box-shadow:0 0 0 3px rgba(200,98,63,.25);transform:translateY(-3px) scale(1.1);z-index:1}.day.today small{color:var(--terra)}
+.day.rain{background:#dde9f1}.day.today.rain{background:#e3eff8}
+/* overlays */
+#modal,#stageOverlay{display:none;place-items:center;background:rgba(251,243,223,.72);backdrop-filter:blur(6px)}
+#modal{position:fixed;inset:0;z-index:10}#stageOverlay{position:absolute;inset:0;background:rgba(40,60,35,.28)}
+#modal.show,#stageOverlay.show{display:grid}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:26px 32px;box-shadow:0 20px 60px rgba(60,35,10,.3);max-width:560px;text-align:center;animation:rise .35s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.card h1{font-size:44px;color:var(--leaf);letter-spacing:-.5px;line-height:1.05}.card h2{font-size:26px;color:var(--leaf)}
+.tag{color:var(--terra);font-weight:700;margin:6px 0 14px}.sub{color:var(--mute);margin:6px 0;font-size:14px}
+.card .sun{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3a0,#f2b632 60%,#d9921a);box-shadow:0 0 0 8px rgba(242,182,50,.25),0 0 30px rgba(242,182,50,.7)}
+.how{list-style:none;text-align:left;font-size:14px;line-height:1.4;display:grid;gap:7px;margin:8px 0 18px}
+.how li{padding-left:18px;position:relative}.how li:before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.big{height:48px;padding:0 26px;border-radius:14px;background:linear-gradient(180deg,#dd7a53,var(--terra2));color:#fff;font-weight:800;font-size:16px;box-shadow:0 3px 0 #7d351b;transition:transform .16s var(--ease)}
+.big.alt{background:linear-gradient(180deg,#4a8650,var(--leaf));box-shadow:0 3px 0 #17381c}.big:active{transform:translateY(2px) scale(.98)}
+.tiles{display:flex;gap:8px;justify-content:center;margin:12px 0}.tile{min-width:84px;padding:10px 8px;border-radius:12px;background:#f3e8c8}.tile b{display:block;font-size:28px;color:var(--leaf)}.tile span{font-size:11px;color:var(--mute)}
+.ev{list-style:none;text-align:left;font-size:13.5px;display:grid;gap:5px;margin:8px 0;padding:10px 14px;background:#f8f0d6;border-radius:12px}.ev li:before{content:"✿ ";color:var(--terra)}
+.card.summary{width:520px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div id="brand"><i></i><div><b>Sunpatch Hollow</b><small>a four-season garden</small></div></div>
+    <div class="chip" id="coinChip"><i class="coin"></i><div class="l"><b id="coins">0</b><small>coins</small></div></div>
+    <div class="chip"><div class="l"><b id="dayNum">Day 1</b><small id="seasonName">Spring</small></div></div>
+    <div class="chip"><span id="wxIcon"></span><div class="l"><b id="wxName">Sunny</b><small>weather</small></div></div>
+    <div id="goal" class="chip" style="flex-direction:column;align-items:stretch;justify-content:center;gap:0;height:46px"><div class="top"><span id="goalLabel">Harvest Festival</span><span id="goalNum">0 / 500</span></div><div class="bar"><div id="goalFill"></div></div></div>
+    <button class="hbtn" id="btnPause">Pause</button><button class="hbtn" id="btnMute">Sound on</button><button class="hbtn" id="btnHelp">?</button>
+    <button id="endDay">End Day</button>
+  </header>
+  <aside class="panel" id="left"><h2>Seed pouch <small>click = pick · + = buy</small></h2><div class="list" id="seedList"></div><div class="row" id="compostRow"></div></aside>
+  <main id="stage"><canvas id="c"></canvas><div id="toast"></div><div id="stageOverlay"></div></main>
+  <aside class="panel" id="right"><h2>Harvest basket <small>click = sell</small></h2><div class="list" id="harvList"></div>
+    <div class="sellbar"><button id="sellAll">Sell all</button><label><input type="checkbox" id="autoSell"> Auto-sell at day end</label></div></aside>
+  <footer id="bottom"><div id="tools"></div><div id="calendar"></div></footer>
+  <div id="modal"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
