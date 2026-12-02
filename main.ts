@@ -1,3 +1,7 @@
+// Entry point for Sunpatch Hollow, a four-season gardening game drawn entirely in code.
+// Running it hands in game/ (static HTML5 canvas files), screenshots/ (the four store images)
+// and a freshly written dossier.json, then prints a short tally of what was copied.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -38,11 +42,20 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+// Sunpatch Hollow guard: refuse early when no screenshots were copied, so the cover image is never silently absent.
+const countFiles = (dir: string): number =>
+  readdirSync(dir, { withFileTypes: true }).reduce((sum, e) => sum + (e.isDirectory() ? countFiles(join(dir, e.name)) : 1), 0);
+if (countFiles(join(out, 'screenshots')) === 0) {
+  console.error('main.ts: screenshots/ is missing or empty; add the four store screenshots before handing in');
+  process.exitCode = 1;
+}
 try {
   writeFileSync(
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  const dossierBytes = lstatSync(join(out, 'dossier.json')).size;
+  console.log(`Sunpatch Hollow handed in: dossier.json ${dossierBytes} bytes, ${countFiles(join(out, 'game'))} game files, ${countFiles(join(out, 'screenshots'))} screenshots`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The

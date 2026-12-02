@@ -82,6 +82,10 @@ function plot(c, s, i, t) {
   if (p.fert > 0) { c.fillStyle = 'rgba(30,15,5,.28)'; c.fillRect(x, y, w, h); }
   c.restore();
   c.strokeStyle = 'rgba(60,30,10,.45)'; c.lineWidth = 1.5; rr(c, x, y, w, h, 12); c.stroke();
+  if (stageOf(p) === 3) { // gentle pulsing golden outline on ripe plots
+    c.save(); c.shadowColor = 'rgba(255,214,90,.9)'; c.shadowBlur = 8 + 5 * Math.sin(t * 3 + i);
+    c.strokeStyle = `rgba(255,214,90,${0.5 + 0.25 * Math.sin(t * 3 + i)})`; c.lineWidth = 2.5; rr(c, x + 1, y + 1, w - 2, h - 2, 12); c.stroke(); c.restore();
+  }
   if (p.tilled) { // moisture gauge
     c.fillStyle = 'rgba(255,255,255,.55)'; rr(c, x + 9, y + h - 15, 38, 7, 3.5); c.fill();
     if (p.moisture > 0.02) { c.fillStyle = p.moisture < 0.25 ? '#d9692b' : '#3b86c6'; rr(c, x + 9, y + h - 15, Math.max(5, 38 * p.moisture), 7, 3.5); c.fill(); }

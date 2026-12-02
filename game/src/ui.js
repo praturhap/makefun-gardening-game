@@ -1,6 +1,6 @@
 // DOM HUD: inventories, shop, calendar, toolbar, overlays and the actions they trigger.
 import { CROPS, CROP, SEASONS, TOOLS, GOAL, YEAR_DAYS, DAYS_PER_SEASON, COMPOST_PRICE } from './config.js';
-import { seasonIdx, seasonDay, weatherOf, harvestValue, sell, sellAll, buySeed, buyCompost, endDay, useTool } from './world.js';
+import { stageOf, seasonIdx, seasonDay, weatherOf, harvestValue, sell, sellAll, buySeed, buyCompost, endDay, useTool } from './world.js';
 import { resetState, saveState, loadState, hasSave, clearSave } from './state.js';
 import { toolIcon, cropIcon, weatherIcon } from './icons.js';
 import * as audio from './audio.js';
@@ -76,6 +76,11 @@ export function buildUI(state) {
     const b = document.createElement('button'); b.className = 'tool'; b.title = t.hint;
     b.innerHTML = `<span class="tic"></span><b>${t.name}</b><kbd>${t.key}</kbd>`;
     b.querySelector('.tic').appendChild(toolIcon(t.id, 46)); b.onclick = () => act.tool(t.id);
+    if (t.id === 'harvest') { // count of crops ripe right now
+      const bd = document.createElement('i'); bd.id = 'readyBadge'; bd.hidden = true;
+      bd.style.cssText = 'position:absolute;top:2px;right:6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#e0392e;color:#fff;font:800 13px/22px var(--font);font-style:normal;text-align:center;box-shadow:0 0 0 2px #fff8e6,0 2px 6px rgba(0,0,0,.3)';
+      bd.title = 'Crops ready to harvest'; b.appendChild(bd);
+    }
     $('tools').appendChild(b); toolBtns[t.id] = b;
   });
   SEASONS.forEach((se, si) => {
@@ -114,6 +119,8 @@ export function refresh() {
   $('compostRow').querySelector('.cnt').textContent = s.compost; $('compostRow').querySelector('.buy').disabled = s.coins < COMPOST_PRICE;
   const hv = harvestValue(s); $('sellAll').innerHTML = hv ? `Sell all <b>+${hv}</b>${coin}` : 'Sell all'; $('sellAll').disabled = !hv; $('autoSell').checked = !!s.auto;
   TOOLS.forEach(t => toolBtns[t.id].classList.toggle('on', s.tool === t.id));
+  const ready = s.plots.filter(p => stageOf(p) === 3).length, bd = $('readyBadge');
+  bd.textContent = ready; bd.hidden = ready === 0;
   document.querySelectorAll('#calendar .season').forEach((g, i) => { g.classList.toggle('cur', i === si); g.querySelector('small').textContent = i === si ? 'Day ' + seasonDay(s.day) : ''; });
   for (let d = 1; d <= YEAR_DAYS; d++) {
     const cell = cal[d], wx = s.weather[d - 1];
